@@ -100,6 +100,7 @@ function sketchLluvia(p) {
       };
     
       p.windowResized = function() {
+      if (p.windowWidth === p.width && Math.abs(p.windowHeight - p.height) < 150) return;
         p.resizeCanvas(p.windowWidth, p.windowHeight);
         if (fondo) p.background(fondo);
       };

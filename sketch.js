@@ -104,7 +104,7 @@ function sketchPeptido(p) {
     p.noFill();
     p.strokeWeight(p.map(p.noise(tCirculo + 10), 0, 1, 0.2, 1.8));
     p.stroke(p.color(tinta[2]));
-    p.ellipse(cambio, espacio, tamano, tamano);
+    p.ellipse(cambio, espacio, tamano * (p.width < 600 ? p.width / 800 : 1), tamano * (p.width < 600 ? p.width / 800 : 1));
 
     // latido de trazo
     const nLatidoTrazo = p.noise(tLatidoTrazo + 55);
@@ -127,6 +127,7 @@ function sketchPeptido(p) {
       else if (nResonancia < 0.30) tamanoSinapsis = p.map(nResonancia, 0.10, 0.30, 3, 15);
       else                         tamanoSinapsis = p.map(nResonancia, 0.30, 0.60, 15, 80);
 
+      tamanoSinapsis *= (p.width < 600 ? p.width / 800 : 1);
       const trazo = latidoTrazo > 3 ? latidoTrazo : (p.random(1) > 0.5 ? 2 : 4);
 
       p.noFill();
@@ -193,6 +194,7 @@ function sketchPeptido(p) {
   };
 
   p.windowResized = function() {
+      if (p.windowWidth === p.width && Math.abs(p.windowHeight - p.height) < 150) return;
     p.resizeCanvas(p.windowWidth, p.windowHeight);
     if (tinta) p.background(p.color(tinta[0]));
   };

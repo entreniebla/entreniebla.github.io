@@ -90,7 +90,7 @@ function sketchAbsurda(p) {
       p.noStroke();
       p.fill(color);
       p.textFont(p.random(1) > 0.5 ? fuente : fuente2);
-      p.textSize(cuerpo);
+      p.textSize(cuerpo * (p.width < 600 ? p.width / 800 : 1));
       p.textAlign(p.CENTER, p.CENTER);
       p.text(voz[p.int(p.random(voz.length))], 0, 0);
       p.pop();
@@ -106,7 +106,7 @@ function sketchAbsurda(p) {
       p.noStroke();
       p.fill(color);
       p.textFont(p.random(1) > 0.5 ? fuente : fuente2);
-      p.textSize(cuerpo);
+      p.textSize(cuerpo * (p.width < 600 ? p.width / 800 : 1));
       p.textAlign(p.CENTER, p.CENTER);
       p.text(voz[p.int(p.random(voz.length))], 0, 0);
       p.pop();
@@ -195,6 +195,7 @@ function sketchAbsurda(p) {
     };
   
     p.windowResized = function() {
+      if (p.windowWidth === p.width && Math.abs(p.windowHeight - p.height) < 150) return;
       p.resizeCanvas(p.windowWidth, p.windowHeight);
       if (tinta) p.background(p.color(tinta[0]));
     };

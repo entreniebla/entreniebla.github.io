@@ -111,7 +111,7 @@ function pintarCodigo(txt) {
     'break', 'continue', 'function', 'const', 'let', 'var', 'class',
     'new', 'this', 'catch', 'import', 'from'
   ];
-  const kwRegex = new RegExp(`\\b(${kw.join('|')})\\b`, 'g');
+  const kwRegex = new RegExp(`\\b(${kw.join('|')})\\b(?!=")`, 'g');
   txt = txt.replace(kwRegex, '<span class="kw">$1</span>');
 
   return txt;
@@ -255,3 +255,18 @@ window.addEventListener('keydown', (e) => {
 
 // lanzar la primera pieza
 lanzarSketch(0);
+
+// deslizar con el dedo (celular)
+let toque = null;
+window.addEventListener('touchstart', (e) => {
+  const enVentana = ventana.contains(e.target) || ventanaInfo.contains(e.target);
+  toque = (enVentana || e.touches.length > 1) ? null
+    : { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+window.addEventListener('touchend', (e) => {
+  if (!toque) return;
+  const dx = e.changedTouches[0].clientX - toque.x;
+  const dy = e.changedTouches[0].clientY - toque.y;
+  toque = null;
+  if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) animarTransicion(dy < 0 ? 1 : -1);
+}, { passive: true });

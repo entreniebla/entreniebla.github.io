@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>entreniebla</title>
 <link rel="shortcut icon" type="image/png" href="../data/favicon-32x32.png">
 <style>
@@ -207,6 +208,17 @@ canvas { display: block; position: fixed; top: 0; left: 0; }
 #ventana-info.fondo-oscuro                         { color: #ede0d4; }
 #ventana-info.fondo-oscuro #ventana-info-header    { color: #ede0d4; }
 #ventana-info.fondo-oscuro #ventana-info-cuerpo p  { color: #ede0d4; }
+
+/* movil */
+html, body { overscroll-behavior: none; }
+body, canvas { touch-action: none; }
+#ventana-cuerpo, #ventana-info-cuerpo { touch-action: pan-y; overscroll-behavior: contain; }
+@media (max-width: 660px), (max-height: 500px) {
+  #ventana:not(.minimizado) { width: calc(100vw - 24px); max-width: 620px; }
+  #ventana-info:not(.minimizado) { width: calc(100vw - 48px); max-width: 380px; }
+  #ventana-cuerpo { max-height: 60vh; }
+  #ventana-cuerpo pre { font-size: 12px; }
+}
 </style>
 </head>
 <body>
