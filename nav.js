@@ -5,6 +5,7 @@ const piezas = [
   { nombre: 'péptido',            sketch: sketchPeptido,  archivo: 'sketch.js' },
   { nombre: 'absurda y objetiva', sketch: sketchAbsurda,  archivo: 'sketch1.js' },
   { nombre: 'respirar (lluvia)',  sketch: sketchLluvia,   archivo: 'sketch2.js' },
+  { nombre: 'tormenta y río',           sketch: sketchTormenta, archivo: 'sketch3.js' },
 ];
 
 const titulos            = document.getElementById('titulo');
